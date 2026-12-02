@@ -25,3 +25,17 @@ This repository does not promote unauthorized access, exploitation, or harmful a
 
 Whether you are beginning your journey into cybersecurity or building stronger knowledge of web application security principles, these notes aim to provide a clean and professional reference for study and revision.
 <---------------------------------------------------------------------------------------------------------->
+
+## Defensive query review
+
+Bind user-supplied values through the database driver's parameter interface. Keep table names, column names, and sort directions in application-controlled allowlists when they must vary. Run the application with a database role limited to its required operations.
+
+```python
+def find_customer(connection, customer_name):
+    return connection.execute(
+        "SELECT id FROM customers WHERE name = ?",
+        (customer_name,),
+    ).fetchone()
+```
+
+For a regression test, verify that a legitimate name containing an apostrophe, such as `O'Connor`, is handled as data and returns the expected record. Use an isolated test database and verify the application's read-only path leaves existing rows intact.
